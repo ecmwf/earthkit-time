@@ -8,3 +8,9 @@ def test_merge_sorted():
     assert list(merge_sorted((range(n, 10, 2) for n in range(2)))) == list(range(10))
     assert list(merge_sorted((range(n, 10, 3) for n in range(3)))) == list(range(10))
     assert list(merge_sorted((range(n, 10, 4) for n in range(4)))) == list(range(10))
+
+
+def test_merge_sorted_several_empty():
+    assert list(merge_sorted([range(2), range(1, 3), [], []])) == [0, 1, 1, 2]
+    assert list(merge_sorted([[], range(2), [], []])) == [0, 1]
+    assert list(merge_sorted([[], [], []])) == []
