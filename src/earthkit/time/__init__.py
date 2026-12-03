@@ -1,5 +1,5 @@
-from .climatology import RelativeYear, date_range, model_climate_dates
-from .sequence import (
+from earthkit.time.climatology import RelativeYear, date_range, model_climate_dates
+from earthkit.time.sequence import (
     DailySequence,
     MonthlySequence,
     Sequence,

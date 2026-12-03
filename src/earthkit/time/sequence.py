@@ -12,7 +12,7 @@ from earthkit.time.calendar import (
     to_weekday,
 )
 
-from .data import load_yaml
+from earthkit.time.data import load_yaml
 
 
 class Sequence(ABC):
