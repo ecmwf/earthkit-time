@@ -5,7 +5,7 @@ import pytest
 from earthkit.time import date_range, model_climate_dates
 from earthkit.time.calendar import MONDAY, THURSDAY
 from earthkit.time.climatology import RelativeYear
-from earthkit.time.sequence import MonthlySequence, WeeklySequence
+from earthkit.time.sequence import DailySequence, MonthlySequence, WeeklySequence
 
 
 def test_date_range_leapyear():
@@ -151,3 +151,17 @@ def test_model_climate_dates():
         for y in range(2019, 2023)
         for m, d in [(12, 29), (12, 31), (1, 1), (1, 3)]
     ]
+
+
+def test_model_climate_dates_short_window():
+    # Two of the date ranges are empty, see ecmwf/earthkit-time#24
+    assert list(
+        model_climate_dates(
+            date(2024, 1, 2),
+            date(2020, 1, 1),
+            date(2020, 1, 2),
+            1,
+            2,
+            DailySequence(),
+        )
+    ) == [date(2020, 1, 1), date(2020, 1, 2)]

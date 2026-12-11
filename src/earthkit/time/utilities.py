@@ -24,6 +24,7 @@ def merge_sorted(its: Iterable[Iterable[T]]) -> Iterator[T]:
             return
         yield items[pick]
         items[pick] = None
-        for i in to_del:
+        # Delete from the end so that the remaining indices stay valid
+        for i in sorted(to_del, reverse=True):
             del items[i]
             del its[i]

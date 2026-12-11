@@ -4,6 +4,7 @@
 
 * Add `earthkit.time.create_sequence` wrapper for easy sequence creation
 * Fix misleading date/datetime parsing
+* Fix `IndexError` in `model_climate_dates` when several date ranges are empty
 
 ## 0.1.8 - 2026-02-16
 
