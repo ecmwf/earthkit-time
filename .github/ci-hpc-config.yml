@@ -1,6 +1,0 @@
-build:
-  python: 3.10
-  parallel: 1
-  pytest_cmd: |
-    python -m pytest --cov=./ --cov-report=xml
-    python -m coverage report
